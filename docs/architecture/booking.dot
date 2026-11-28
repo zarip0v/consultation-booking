@@ -1,0 +1,12 @@
+digraph Booking {
+  graph [label="D-04 · Последовательность бронирования · 26.11.2026", labelloc=t, rankdir=LR];
+  node [shape=box, fontname=Arial, style=rounded];
+  client [label="Студент"];
+  api [label="HTTP API\nТокен и ID · NFR-002/004"];
+  store [label="Store.book\nПроверка будущего окна"];
+  db [shape=cylinder, label="SQLite\nUNIQUE(slot_id) · NFR-001"];
+  client -> api [label="  1. POST /v1/bookings  "];
+  api -> store [label="  2. book(slot, student)  "];
+  store -> db [label="  3. Транзакция и INSERT  "];
+  api -> client [constraint=false, label="4a. 201 после commit\n4b. 409 при занятом окне\n4c. 503 при отказе БД"];
+}

@@ -1,0 +1,14 @@
+digraph Deployment {
+  graph [label="D-02 · Развёртывание · 26.11.2026", labelloc=t, rankdir=LR];
+  node [shape=box, fontname=Arial, style=rounded];
+  cli [label="HTTP-клиент\nlocalhost:8080"];
+  subgraph cluster_docker {
+    label="Docker Compose · NFR-003";
+    http [label="Контейнер api\nHTTP, Bearer, журнал\nNFR-002/004/006"];
+    db [shape=cylinder, label="Том db\nSQLite\nNFR-001/005"];
+    http -> db [label="  SQL  "];
+  }
+  ci [label="GitHub Actions\nПроверки SHA · NFR-007"];
+  cli -> http [label="  HTTP/JSON  "];
+  ci -> http [label="  сборка и демо  "];
+}

@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    environment:
+      BIND_HOST: 0.0.0.0
+      DB_PATH: /data/consultations.db
+      STUDENT_A_TOKEN: ${STUDENT_A_TOKEN:?copy .env.example to .env}
+      STUDENT_B_TOKEN: ${STUDENT_B_TOKEN:?copy .env.example to .env}
+      SEED_DEMO: ${SEED_DEMO:-1}
+    volumes:
+      - db:/data
+volumes:
+  db:

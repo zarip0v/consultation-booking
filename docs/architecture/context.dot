@@ -1,0 +1,9 @@
+digraph Context {
+  graph [label="D-01 · Контекст · 26.11.2026", labelloc=t, rankdir=LR];
+  node [shape=box, fontname=Arial, style=rounded];
+  student [label="Студент"];
+  operator [label="Оператор стенда"];
+  service [label="Сервис записи на консультации\nNFR-001 · NFR-002"];
+  student -> service [label="  список, запись, отмена  "];
+  operator -> service [label="  конфигурация и демонстрационные окна  "];
+}

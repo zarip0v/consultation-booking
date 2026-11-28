@@ -1,0 +1,7 @@
+digraph Data {
+  graph [label="D-03 · Модель данных · 26.11.2026", labelloc=t, rankdir=LR];
+  node [shape=record, fontname=Arial];
+  slots [label="{slots|id PK|starts_at UTC UNIQUE}"];
+  bookings [label="{bookings|id PK|slot_id FK UNIQUE — NFR-001|student — NFR-002}"];
+  slots -> bookings [label="  1 : 0..1  "];
+}
