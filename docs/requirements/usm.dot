@@ -1,0 +1,10 @@
+digraph USM {
+  node [shape=plain, fontname="Arial"];
+  story_map [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="9">
+      <TR><TD>Дорожка: студент</TD><TD>Выбрать время</TD><TD>Получить подтверждение</TD><TD>Управлять записью</TD></TR>
+      <TR><TD BGCOLOR="lightblue">MVP</TD><TD>US-001 Найти свободное окно</TD><TD>US-002 Записаться</TD><TD>US-003 Отменить</TD></TR>
+      <TR><TD>После MVP</TD><TD>Фильтр по курсам</TD><TD>Напоминание</TD><TD>Перенос</TD></TR>
+      <TR><TD>Вне объёма</TD><TD COLSPAN="3">Двусторонняя синхронизация с календарями</TD></TR>
+    </TABLE>>];
+}
