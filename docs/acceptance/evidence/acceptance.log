@@ -1,0 +1,59 @@
+start_utc=2026-12-15T15:29:06Z candidate=127.0.0.1:15006/consultation-booking@sha256:d74fc20b68b2a00b9ac03335abef54a7c3592b64f3021131f4855adf497191a6 previous=127.0.0.1:15005/consultation-booking@sha256:c9e0d016e2069d3e9c97fef07609561530e160c5cea7251ccff5fd5ae6e2f738
+ Network consultation-test-hardened-cp4_default  Creating
+ Network consultation-test-hardened-cp4_default  Created
+ Volume "consultation-test-hardened-cp4_db"  Creating
+ Volume "consultation-test-hardened-cp4_db"  Created
+ Container consultation-test-hardened-cp4-api-1  Creating
+ Container consultation-test-hardened-cp4-api-1  Created
+ Container consultation-test-hardened-cp4-api-1  Starting
+ Container consultation-test-hardened-cp4-api-1  Started
+ Container consultation-test-hardened-cp4-api-1  Waiting
+ Container consultation-test-hardened-cp4-api-1  Healthy
+GET /v1/slots 200 {"slots": [{"id": 1, "starts_at": "2026-12-16T15:29:07+00:00"}, {"id": 2, "starts_at": "2026-12-17T15:29:07+00:00"}, {"id": 3, "starts_at": "2026-12-18T15:29:07+00:00"}]}
+POST /v1/bookings 201 {"id": 1, "slot_id": 1}
+POST /v1/bookings 409 {"error": "slot_taken"}
+POST /v1/bookings 400 {"error": "invalid_id"}
+DELETE /v1/bookings/1 404 {"error": "booking_not_found"}
+DELETE /v1/bookings/1 204
+GET /v1/slots 200 {"slots": [{"id": 1, "starts_at": "2026-12-16T15:29:07+00:00"}, {"id": 2, "starts_at": "2026-12-17T15:29:07+00:00"}, {"id": 3, "starts_at": "2026-12-18T15:29:07+00:00"}]}
+Unauthenticated request: 401; oversized request: 413
+Load p95_ms: 22.329
+SQLite integrity check: ok
+ Container consultation-test-hardened-cp4-api-1  Restarting
+ Container consultation-test-hardened-cp4-api-1  Started
+ Container consultation-test-hardened-cp4-api-1  Running
+ Container consultation-test-hardened-cp4-api-1  Waiting
+ Container consultation-test-hardened-cp4-api-1  Healthy
+Restart retained the booking
+ Container consultation-test-hardened-cp4-api-1  Stopping
+ Container consultation-test-hardened-cp4-api-1  Stopped
+SQLite integrity check: ok
+ Container consultation-test-hardened-cp4-api-1  Created
+ Container consultation-test-hardened-cp4-api-1  Starting
+ Container consultation-test-hardened-cp4-api-1  Started
+ Container consultation-test-hardened-cp4-api-1  Waiting
+ Container consultation-test-hardened-cp4-api-1  Healthy
+Restore verified in 4s
+Conflict log contains method, status and elapsed time; no student tokens
+ Container consultation-test-hardened-cp4-api-1  Recreate
+ Container consultation-test-hardened-cp4-api-1  Recreated
+ Container consultation-test-hardened-cp4-api-1  Starting
+ Container consultation-test-hardened-cp4-api-1  Started
+ Container consultation-test-hardened-cp4-api-1  Waiting
+ Container consultation-test-hardened-cp4-api-1  Healthy
+{"status": "ok"}Rollback health and existing booking verified
+ Container consultation-test-hardened-cp4-api-1  Recreate
+ Container consultation-test-hardened-cp4-api-1  Recreated
+ Container consultation-test-hardened-cp4-api-1  Starting
+ Container consultation-test-hardened-cp4-api-1  Started
+ Container consultation-test-hardened-cp4-api-1  Waiting
+ Container consultation-test-hardened-cp4-api-1  Healthy
+Candidate restored after rollback
+ Container consultation-test-hardened-cp4-api-1  Stopping
+ Container consultation-test-hardened-cp4-api-1  Stopped
+ Container consultation-test-hardened-cp4-api-1  Removing
+ Container consultation-test-hardened-cp4-api-1  Removed
+ Volume consultation-test-hardened-cp4_db  Removing
+ Volume consultation-test-hardened-cp4_db  Removed
+ Network consultation-test-hardened-cp4_default  Removing
+ Network consultation-test-hardened-cp4_default  Removed

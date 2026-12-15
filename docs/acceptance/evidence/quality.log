@@ -1,0 +1,53 @@
+3 files already formatted
+All checks passed!
+Success: no issues found in 3 source files
+test_booking_cancel_and_ownership (test_service.BookingTests.test_booking_cancel_and_ownership) ... ok
+test_concurrent_booking (test_service.BookingTests.test_concurrent_booking) ... ok
+test_database_failure (test_service.BookingTests.test_database_failure) ... ok
+test_invalid_and_expired_slots (test_service.BookingTests.test_invalid_and_expired_slots) ... ok
+test_booking_state_transitions (test_store.StoreTests.test_booking_state_transitions) ... ok
+test_seed_is_idempotent (test_store.StoreTests.test_seed_is_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.123s
+
+OK
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+src/__init__.py       0      0   100%
+src/service.py      102     20    80%   75, 89, 92, 96, 102, 107, 112-126, 130
+src/store.py         49      0   100%
+-----------------------------------------------
+TOTAL               151     20    87%
+Name           Stmts   Miss  Cover
+----------------------------------
+src/store.py      49      0   100%
+----------------------------------
+TOTAL             49      0   100%
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.3
+Run started:2026-12-15 15:24:56.482765
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 182
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
