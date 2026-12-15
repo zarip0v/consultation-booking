@@ -1,0 +1,52 @@
+name: Release checks and deployment
+on:
+  push:
+    tags: ['cp3', 'cp3-r*', 'cp4', 'cp4-r*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/checks.yml
+  deliver:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish image
+        id: image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$image:$GITHUB_SHA" .
+          docker push "$image:$GITHUB_SHA"
+          ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "$image:$GITHUB_SHA")"
+          printf 'ref=%s\n' "$ref" >> "$GITHUB_OUTPUT"
+          printf '\x60%s\x60\n' "$ref" >> "$GITHUB_STEP_SUMMARY"
+      - name: Deploy published digest and run smoke test
+        env:
+          RELEASE_IMAGE: ${{ steps.image.outputs.ref }}
+        run: |
+          set -o pipefail
+          docker rmi "ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
+          docker pull "$RELEASE_IMAGE"
+          bash deploy/smoke.sh "consultation-test-$GITHUB_RUN_ID" | tee smoke.log
+      - if: always() && steps.image.outputs.ref != ''
+        env:
+          RELEASE_IMAGE: ${{ steps.image.outputs.ref }}
+        run: |
+          docker compose --env-file .env.example -f deploy/compose.yaml -p "consultation-test-$GITHUB_RUN_ID" logs > deploy.log
+          docker compose --env-file .env.example -f deploy/compose.yaml -p "consultation-test-$GITHUB_RUN_ID" down -v
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.image.outputs.ref != ''
+        with:
+          name: deployment
+          path: |
+            smoke.log
+            deploy.log

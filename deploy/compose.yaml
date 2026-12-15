@@ -1,0 +1,27 @@
+services:
+  api:
+    image: ${RELEASE_IMAGE:?set RELEASE_IMAGE to an image digest}
+    init: true
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    environment:
+      BIND_HOST: 0.0.0.0
+      DB_PATH: /data/consultations.db
+      STUDENT_A_TOKEN: ${STUDENT_A_TOKEN:?set STUDENT_A_TOKEN}
+      STUDENT_B_TOKEN: ${STUDENT_B_TOKEN:?set STUDENT_B_TOKEN}
+      SEED_DEMO: ${SEED_DEMO:-0}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 2
+    mem_limit: 2g
+    pids_limit: 128
+    volumes:
+      - db:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  db:

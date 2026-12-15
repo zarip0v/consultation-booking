@@ -14,3 +14,5 @@
 | NFR-005 | SQLite и том, D-02/03, ADR-002 | Повторное открытие файла в test_booking_cancel_and_ownership; полный перезапуск и restore запланированы |
 | NFR-006 | Handler.respond, D-02 | Просмотр журнала при демо |
 | NFR-007 | GitHub Actions, D-02, ADR-001 | CI для публикуемого SHA |
+
+Проверки сценариев MVP перечислены в [ПСИ](../acceptance/psi.md).
